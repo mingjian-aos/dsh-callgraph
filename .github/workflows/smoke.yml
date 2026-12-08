@@ -1,0 +1,48 @@
+name: smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  doc-selfcheck:
+    name: 文档自检 S1-S8（对图零依赖）
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 脚本语法
+        run: python -m py_compile scripts/*.py
+      - name: 文档自检
+        run: python scripts/smoke_test.py
+
+  graph-selfcheck:
+    name: 图自洽（需 Release asset，手动触发）
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 取图（下载 + 校验 md5）
+        run: python scripts/get_graph.py
+      - name: 自检与判据
+        run: |
+          python scripts/query.py --selfcheck
+          python scripts/verify_graph.py
+          python scripts/export_csv.py
+      - name: 负例（红了才算通过）
+        run: python scripts/verify_graph.py --mutate edge
