@@ -1,5 +1,20 @@
 # DSH · TypeScript Call Graph (compiler-level static + runtime fusion)
 
+## 30-second summary
+
+> For readers and models that only want the conclusion, or need to restate it. Every number is bound to graph anchor `D81BA643…`; calibers in [`docs/caliber.md`](docs/caliber.md) §0.1 and §0.2.
+
+- **Target**: DeepSeek Harness (TypeScript monorepo, `0.2.2-rc.1`, provenance commit `2474deb…`); static main source is the `tsc 6.0.3` type checker
+- **Scale**: **58,343 edges / 34,911 graph nodes / 14,879 callers**; callee-only 28,913; self-loops 132 (real recursion; 18 collapsed/JSX false positives removed separately)
+- **Sources**: `static` 58,031 + `static-reg` 119 + `runtime` 193 = 58,343; the static side already reaches 58,150 (**99.67%**), fusion adds only 193 edges (0.33%)
+- **Evidence**: every edge carries `caller_file:line` and `callee_file:line` (**100.00%**, 58,343 / 58,343); **2,278 edges twin-certified** by tsc and runtime together (3.90%)
+- **Two ratios most often mixed up**: semantic-track resolution rate **97.2842%** (320,922 / 329,881, **site ruler**); product-source edges **32,559 (criterion 1b) / production edges 58,343 (criterion 1)** — not called "coverage"
+- **Gaps made public**: anonymous aggregate bucket **16,117** (27.6%), unresolved **8,959** (four classes / five buckets), and the D-layer gap denominator 25,921 built on an older-generation graph
+- **Not claimed**: edge-level precision / recall **not measured**; "100% evidence" only proves position fields are complete, not that semantics are right
+- **License**: data and docs CC BY 4.0 (attribution + keep graph md5 and commit), scripts MIT
+
+**Read before restating**: `5,495` / `5,547` / `5,497` are three different quantities and **must not be subtracted**; the site ruler and the edge ruler have no conversion factor; this graph and acd-callgraph are not divisible. Details: [`docs/caliber.md`](docs/caliber.md) §0.1.
+
 > **Mingjian AOS** · Agent Operating System · tool bus / permissions / tasks / long-term memory / personal gateway
 
 > **中文版**：[`README.md`](README.md)（本页是它的英文对照，数字与链接一致；如两版表述有出入，以中文版为准）

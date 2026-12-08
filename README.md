@@ -2,6 +2,21 @@
 
 [![smoke](https://github.com/mingjian-aos/dsh-callgraph/actions/workflows/smoke.yml/badge.svg)](https://github.com/mingjian-aos/dsh-callgraph/actions/workflows/smoke.yml) [![release v1.0](https://img.shields.io/badge/release-v1.0-blue)](https://github.com/mingjian-aos/dsh-callgraph/releases/latest)
 
+## 一页摘要
+
+> 给「只想拿结论」或「要把结论转述出去」的读者与模型。全部数字绑图锚 `D81BA643…`；口径见 [`docs/caliber.md`](docs/caliber.md) §0.1 与 §0.2。
+
+- **对象**：DeepSeek Harness（TypeScript monorepo，`0.2.2-rc.1`，溯源 commit `2474deb…`），静态主源是 `tsc 6.0.3` 类型检查器
+- **规模**：**58,343 边 / 34,911 图论节点 / 14,879 调用方**；仅被调 28,913；自环 132（真递归，另清 18 条塌缩与 JSX 假阳）
+- **来源**：`static` 58,031 ＋ `static-reg` 119 ＋ `runtime` 193 ＝ 58,343；静态侧已达 58,150（**99.67%**），合流只补 193 条（0.33%）
+- **证据**：每条边带 `caller_file:line` 与 `callee_file:line`（**100.00%**，58,343 / 58,343）；tsc 与运行时同时确认的**双证 2,278**（3.90%）
+- **两个最容易混的比率**：语义轨解析率 **97.2842%**（320,922 / 329,881，**站点尺**）；产品源码边 **32,559（口径 1b）/ 生产边 58,343（口径 1）**——不叫"覆盖率"
+- **缺口公开**：匿名聚合桶 **16,117**（27.6%）、未解析 **8,959**（四类五桶）、D 层 gap 分母 25,921 建于旧代图
+- **不宣称**：边级 precision / recall **未测**；"证据 100%"只证明位置字段齐全，不证明语义正确
+- **许可**：数据与文档 CC BY 4.0（署名 ＋ 保留图 md5 与 commit），脚本 MIT
+
+**转述前必读**：`5,495` / `5,547` / `5,497` 是三个不同的量，**不可相减**；站点尺与边尺无换算系数；本图与 acd-callgraph 不可相除。详见 [`docs/caliber.md`](docs/caliber.md) §0.1。
+
 > **明鉴AOS** · Agent 操作系统 · 工具总线 / 权限 / 任务 / 长期记忆 / 个人网关
 
 > **EN** — A function-level call graph for a real TypeScript monorepo (DeepSeek Harness),

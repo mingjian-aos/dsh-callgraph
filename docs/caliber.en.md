@@ -15,6 +15,40 @@
 
 ---
 
+## 0.1 Transcription bans (for citers, and for models)
+
+Once a number here gets restated, it most often deforms in these three places. These are hard rules, not advice.
+
+1. **`5,495` / `5,547` / `5,497` are three different quantities: do not subtract them, do not substitute one for another.** `5,495` = static removal on the old baseline (older-generation graph); `5,547 = 5,495 + 50 + 2` = the g2→g3 edge-level total (hard-coded by gate D19/D20, the `5,495+651+2` spelling is forbidden); `5,497` = the value recomputed on the v1.25 rebuild. "Differs by 2" or "differs by 50" are both wrong.
+2. **No subtraction/division across rulers.** There is no conversion factor between the site ruler (953,663 call sites, `Σcall_site_count = 1,166,249`) and the edge ruler (58,343); the D-layer denominator 25,921 was built on an older-generation graph (63,544 edges) and cannot be computed against this graph.
+3. **No cross-domain arithmetic.** Edge counts, fusion gains and the notion of "coverage" between this graph and acd-callgraph (C/C++) are not divisible and not comparable — the denominators differ.
+
+Two more that get crossed often:
+
+- **"Coverage" is not a criterion of this repository**: the correct spelling is `product-source edges 32,559 (criterion 1b, filtered at query time, no edges deleted) / production edges 58,343 (criterion 1)`.
+- **"100% evidence completeness" does not mean "this graph is correct"**: it only says every edge's position fields are complete.
+
+---
+
+## 0.2 Minimal glossary (12 entries)
+
+| Term | One-line definition |
+|:--|:--|
+| edge | the unique binary key `(caller_sym, callee_sym)`; one edge may aggregate several call sites |
+| site | the syntax node of one call expression (six-part span key); no conversion factor to edges |
+| criterion 1 | write-time criterion: both endpoints avoid the five non-product trees ⇒ the whole graph, 58,343 |
+| criterion 1b | query-time filter: production edges whose both endpoints avoid the test tree ⇒ 32,559 (no edges deleted) |
+| source | the layer that produced this edge: `static` / `static-reg` / `runtime` — only these three |
+| evidence level | coverage of that edge by an independent source: `tsc` / `runtime`; both hitting it = twin-certified |
+| fusion | multi-source results merged on the `(caller, callee)` key; the part that only stamps evidence without adding edges is not "added edges" |
+| twin-certified | tsc says it exists, runtime proves it ran ⇒ 2,278 edges (3.90%) |
+| anonymous aggregate bucket | the bucket anonymous call sites collapse into, a single literal ID ⇒ 16,117 edges (27.6%) |
+| unresolved | records that have a call site but no resolved target ⇒ 8,959 (four classes / five buckets) |
+| resolution rate | a site-ruler ratio: `resolved_in_repo / (total − external)` = 320,922 / 329,881 |
+| D layer / gap | the three-level gap on the index ruler; denominator 25,921 built on an older-generation graph, not computable against this graph |
+
+---
+
 ## 1. Three rulers (not interconvertible)
 
 | Ruler | Carrier | What the denominator is | Where it applies |
