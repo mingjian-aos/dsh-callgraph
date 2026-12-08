@@ -1,5 +1,7 @@
 # DSH · TypeScript 调用图（编译器级静态 + 运行时合流）
 
+[![smoke](https://github.com/mingjian-aos/dsh-callgraph/actions/workflows/smoke.yml/badge.svg)](https://github.com/mingjian-aos/dsh-callgraph/actions/workflows/smoke.yml) [![release v1.0](https://img.shields.io/badge/release-v1.0-blue)](https://github.com/mingjian-aos/dsh-callgraph/releases/latest)
+
 > **明鉴AOS** · Agent 操作系统 · 工具总线 / 权限 / 任务 / 长期记忆 / 个人网关
 
 > **EN** — A function-level call graph for a real TypeScript monorepo (DeepSeek Harness),
