@@ -814,7 +814,7 @@ Pointing the same assertion set in `scripts/verify_graph.py` at the **g1 old gra
 
 ### 12.6 Reconciliation with the production-side v2.0 report (cross-document)
 
-> **Context**: the build side keeps another same-generation final report (`追平ACD图报告-最终技术报告-20261205.md`, 847 lines / md5 `9DB8B1CC84EBCE35CB3FAD3EED0A4A3F`, **not distributed with this repo**), anchored at `97CD5EDE…` / 58,343 edges — the **same graph as this repo's `D81BA643…` / 58,343 edges, before and after desensitization**. Five items carry the same name but different wording. After re-checking each against the raw evidence in `F:\GitHub\DSH原档` (`重建剔除-证据-20261205` / `G-R-证据-20261205`): two of them are **the same quantity at a different generation or granularity** (not errors — the decomposition is given in the table), and the other three need the caliber named when cited.
+> **Context**: the build side keeps another same-generation final report (`追平ACD图报告-最终技术报告-20261205.md`, 847 lines / md5 `9DB8B1CC84EBCE35CB3FAD3EED0A4A3F`, **not distributed with this repo**), anchored at `97CD5EDE…` / 58,343 edges — the **same graph as this repo's `D81BA643…` / 58,343 edges, before and after desensitization**. Five items carry the same name but different wording. After re-checking each against the build-side **evidence archive** (`重建剔除-证据-20261205` / `G-R-证据-20261205`, neither shipped): two of them are **the same quantity at a different generation or granularity** (not errors — the decomposition is given in the table), and the other three need the caliber named when cited.
 
 | # | Item | This repo (public desensitized version) | Production-side v2.0 | Handling |
 |:--:|:--|:--|:--|:--|
