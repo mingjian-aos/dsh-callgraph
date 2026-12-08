@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+—— 本文件是中文说明与指针，**不构成许可正文**。
+
+许可正文（唯一权威文本）在仓库根目录的 LICENSE 文件（18,657 B，英文法律全文），
+亦见 https://creativecommons.org/licenses/by/4.0/legalcode
+
+适用范围：report/、docs/、根目录 README.md / FULL_GRAPH.md / VERIFICATION.md /
+LICENSING.md / CHANGELOG.md / CITATION.cff，以及随 Release 分发的图数据
+（edges_ts.json、summary.json、DSH-TS调用图-v1.0-edges.csv）。
+
+不适用：scripts/ 下的脚本 —— 那部分走 MIT，见 LICENSE-MIT.txt。
+
+引用时请保留：图 md5（发布锚 D81BA643E78D2C27873813ED3E893DA1）＋
+DeepSeek Harness 溯源 commit（2474deb60fbb8f21efd6e9034c1cee57cdeb7789）。
+两个锚点的区别见 docs/anchors.md。

@@ -1,0 +1,37 @@
+# DSH / TypeScript 调用图 · 发布包校验清单
+# 生成: 2026-12-08
+# 溯源 commit: 2474deb60fbb8f21efd6e9034c1cee57cdeb7789  (meta.git_dirty=true, HEAD 为空树)
+# 生成时间: generated_at 2026-12-06T00:27:56+0800 / built_at 00:27:02
+# 引擎: tsc 6.0.3 (engine_version="Version 6.0.3") / schema sem-v3
+# 注: 对外发布前已重打包——meta/summary 的 6 类内部路径与工单字段已脱敏；58,343 条边逐条未变。
+graph_md5_expected: D81BA643E78D2C27873813ED3E893DA1
+
+# ---- 发布包 ----
+zip                             bytes     md5
+dsh-ts-callgraph-d81ba643.zip   4340389   a9f8078dcecae8521958d385b8de0c35
+
+# ---- 包内成员（解压后字节 / md5；压缩后字节见括号）----
+file                            bytes        md5
+edges_ts.json                   28159090     D81BA643E78D2C27873813ED3E893DA1     (deflate 2522078)
+summary.json                    3255         F4936D92D3F2D17BFF4BD53991011CA2     (deflate 1527)
+DSH-TS调用图-v1.0-edges.csv      11669487     DCDD8EA309E48C412321FAFCA9A88C3D     (deflate 1816424)
+
+# ---- 成员口径 ----
+# edges_ts.json : 图本体。edges[caller_sym][callee_sym] 逐边字段：
+#                 caller_file/caller_line/callee_file/callee_line/call_kind/call_site_count/
+#                 source/sources/evidence_level/resolve_method/lang/caller_side/test_side
+#                 顶层留痕键：edges/generated_at/meta/prod_scope/reg_graft/s14/schema_version/self_loop/summary
+# summary.json   : 边界摘要（规模/分账/分布/热点前十/口径 notes）
+# *.csv          : 边表 15 列，utf-8-sig，Excel 直开；可由 export_csv.py --from-json 重导
+
+# ---- 不随包分发（建图侧输入，仅登记说明）----
+# input_fingerprint.json  : 输入唯一性载体（inputs_md5 / run_id / content_fp.mismatch=0）
+# metrics.json            : 语义轨三项指标载体（解析率/证据率/外部占比、未解析四类五桶）
+# 七代历史图 g1–g6        : 边数链逐段对账留痕（见 report 附录 A）
+# note: 上述产物不随仓、不随 Release 分发；本仓只分发图本体与其可复算所需字段。
+
+# ---- 校验命令 ----
+# python scripts/get_graph.py --check
+# python scripts/verify_graph.py          # 期望 总 23 / PASS 23 / FAIL 0（读 zip 时跳过 2 项锚校验 = 21 项）
+# python scripts/query.py --selfcheck     # 期望 14,879 / 58,343
+# python scripts/export_csv.py            # 期望 58,343 行（不含表头）

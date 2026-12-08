@@ -1,0 +1,33 @@
+# 用 site 级原件重数语义轨三类
+
+- 日期：2026-12-08
+- 原件：建图侧工作区 `ws10a387929927` 的 `calls.jsonl`，**705.1 MB**，md5 `12F4653F3D2D7CCE9C1532A4356CA8DC`
+  - 该 md5 与随仓快照 [`data/build_side/calls_recount.json`](../../../data/build_side/calls_recount.json) 里 `calls_md5` 逐位相同 ⇒ 快照钉的就是这份原件。
+- 方法：逐行扫 `"resolution"` 字段计数，不解析 JSON、不加载全表（953,663 行，2.2 s）。
+
+可复跑的命令（拿到原件后把路径换成实际位置）：
+
+```python
+import re, collections
+pat = re.compile(rb'"resolution": "([^"]+)"')
+c, n = collections.Counter(), 0
+with open(PATH, "rb") as f:          # PATH = calls.jsonl
+    for line in f:
+        n += 1
+        m = pat.search(line)
+        c[m.group(1).decode() if m else "<none>"] += 1
+print(n, dict(c))
+```
+
+真实输出：
+
+```
+lines 953663  2.2s
+  external           623782
+  resolved_in_repo   320922
+  unresolved         8959
+```
+
+与 `calls_recount.json` 的 `resolution` 三项**逐项相同**，闭包 `623,782 + 320,922 + 8,959 = 953,663` 成立。
+
+结论：语义轨那三类的计数**不是抄来的数**，是对着 md5 锚定的原件数出来的；`97.2842% = 320,922 ÷ (953,663 − 623,782)` 因此可追到原始记录。原件 705.1 MB 不随仓、不随 Release 分发，读者手上的复核路径止于「快照 md5 + 闭包恒等式」。

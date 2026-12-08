@@ -1,0 +1,31 @@
+# ---- 图数据不进 git（随 Release 分发，见 FULL_GRAPH.md）----
+release/*.zip
+*.csv
+summary.json
+DSH-TS调用图-v1.0-edges.csv
+
+# ---- 内部文件不入仓 ----
+# 内部口径表 / 内部汇总报告的排除清单放在 .git/info/exclude（本地生效、不进仓），
+# 避免把内部档名写进对外可见的 .gitignore。
+
+# ---- 本地取图/临时产物 ----
+*.part
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- 本地与私密（与 acd-callgraph 同口径）----
+.env
+secrets/
+*.key
+*.pem
+*_local.*
+*.lnk
+
+# ---- 编辑器/系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

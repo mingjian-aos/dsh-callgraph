@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "若引用本仓，请同时保留图 md5（d81ba643e78d2c27873813ed3e893da1）与 DeepSeek Harness 溯源 commit（2474deb60fbb8f21efd6e9034c1cee57cdeb7789）。"
+title: "DSH：TypeScript 函数级调用图（编译器级静态 + 运行时插桩合流，DeepSeek Harness 实证）"
+abstract: >-
+  在 DeepSeek Harness（TS/TSX/JS monorepo，tsc 6.0.3）上构建的函数级调用图：
+  14,879 个调用方节点、58,343 条边（static 58,031 + 声明式注册表 119 + 运行时新增 193），
+  由 tsc 类型检查器语义解析、运行时插桩、声明式注册表三类来源合流。
+  仓内交付数据、方法、判据与口径，不含构建引擎；边级 precision / recall 未测。
+type: dataset
+authors:
+  - name: "小鹏 (Xiao Peng)"
+    email: "mingjian_aos@163.com"
+version: "v1.0"
+notes: "Graph v1.0 maps DeepSeek Harness 0.2.2-rc.1 @2474deb (git_dirty=true); the upstream repository is not distributed here."
+date-released: "2026-12-08"
+license: CC-BY-4.0
+keywords:
+  - call graph
+  - TypeScript
+  - static analysis
+  - runtime instrumentation
+  - tsc
+  - multi-source fusion
+  - program analysis
+  - monorepo
+identifiers:
+  - type: other
+    value: "d81ba643e78d2c27873813ed3e893da1"
+    description: "图 md5（发布包实物，随 Release 分发）"
+  - type: other
+    value: "97cd5edeabd44dcab712d25a950a5b92"
+    description: "图 md5（建图侧原锚，脱敏前；原件不随仓、不随 Release 分发）"
+preferred-citation:
+  type: report
+  title: "DSH TS 调用图技术报告 · v1.0（对外发布版）"
+  authors:
+    - name: "小鹏 (Xiao Peng)"
+  year: 2026
+  month: 12

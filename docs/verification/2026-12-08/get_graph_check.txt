@@ -1,0 +1,6 @@
+[check] release\dsh-ts-callgraph-d81ba643.zip  4,340,389 B  md5 a9f8078dcecae8521958d385b8de0c35 ✓
+
+下一步（不必解压）：
+  python scripts/query.py --selfcheck      # 应报 14,879 / 58,343
+  python scripts/verify_graph.py           # 23 项自洽（读 zip 时为 21 项 + 两项锚校验已在此完成），应全 PASS
+  python scripts/query.py --callees createDecoder

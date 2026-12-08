@@ -1,0 +1,288 @@
+{
+ "schema": "dsh_ts_denominators_v1",
+ "graph": {
+  "anchor_md5": "D81BA643E78D2C27873813ED3E893DA1",
+  "release_asset": "dsh-ts-callgraph-d81ba643.zip",
+  "edges": 58343
+ },
+ "generated_by": "scripts/build_denominators.py",
+ "note": "本文件是**分母索引**。两个层级：`denominators` 的分子分母都是图内字段路径（T1，对着 D81BA643 逐条可算）；`non_recomputable` 名字保留但内容已全部升级为 T2——分子分母来自 `data/build_side/` 的建图侧聚合快照（带 md5、随仓），比率与闭包恒等式仓内可算，但**计数本身**仍需 site 级记录重数，故每条都带 `caveat` 说明「能验到哪一步」。出处见 data/build_side/PROVENANCE.md。口径见 docs/caliber.md。",
+ "snapshots": [
+  {
+   "path": "data/build_side/calls_recount.json",
+   "bytes": 954,
+   "md5": "35DB8BDD49A521BC83A8F694F62E5AE7",
+   "source": "证据归档 G-M/out/calls_recount.json（原件逐字节相同，未改写）",
+   "pins": "953,663 条调用点去向 + unresolved 四类十九格"
+  },
+  {
+   "path": "data/build_side/d_layer.json",
+   "bytes": 1436,
+   "md5": "34F52C283D1A131AFE4916BBC9D6B620",
+   "source": "证据归档 G-D/out/a1_d1.json（源 md5 B193035385D21B5261A1CF8B42A93571，已删含绝对路径的 entries/samples）",
+   "pins": "旧代图 D 层分母 25,921 与 touched 3,120"
+  }
+ ],
+ "denominators": [
+  {
+   "id": "static_side_share",
+   "label": "静态侧（合流前）占全图",
+   "numerator": {
+    "value": 58150,
+    "field": "s14.counts.static_edges"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "99.6692%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "static_share",
+   "label": "static 主源占全图",
+   "numerator": {
+    "value": 58031,
+    "field": "summary.sources0.static"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "99.4652%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "static_reg_share",
+   "label": "static-reg 主源占全图",
+   "numerator": {
+    "value": 119,
+    "field": "summary.sources0.static-reg"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "0.2040%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "runtime_share",
+   "label": "runtime 主源占全图",
+   "numerator": {
+    "value": 193,
+    "field": "summary.sources0.runtime"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "0.3308%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "exclusive_share",
+   "label": "静态独有边占全图",
+   "numerator": {
+    "value": 55753,
+    "field": "edges 中 source=static ∧ |sources|=1"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "95.5607%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "exclusive_total_share",
+   "label": "独有边合计占全图（含注册与运行时独有）",
+   "numerator": {
+    "value": 56065,
+    "field": "edges 中 |sources|=1"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "96.0955%",
+   "recomputable": true,
+   "citation_note": "🚫 本行与上一行不可相减；上一行是其中 static 那一部分"
+  },
+  {
+   "id": "cross_confirmed_share",
+   "label": "交叉确认边占全图",
+   "numerator": {
+    "value": 2278,
+    "field": "s14.counts.overlap"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "3.9045%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "runtime_hit_share",
+   "label": "运行时记录命中静态已有键",
+   "numerator": {
+    "value": 3876,
+    "field": "s14.counts.dup_merged"
+   },
+   "denominator": {
+    "value": 4889,
+    "field": "s14.counts.runtime_edges_in"
+   },
+   "ratio": "79.2800%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "runtime_filtered_share",
+   "label": "运行时候选被过滤",
+   "numerator": {
+    "value": 820,
+    "field": "s14.counts.filtered_total"
+   },
+   "denominator": {
+    "value": 4889,
+    "field": "s14.counts.runtime_edges_in"
+   },
+   "ratio": "16.7723%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "records_per_overlap_edge",
+   "label": "每条重合边平均被几条记录命中",
+   "numerator": {
+    "value": 3876,
+    "field": "s14.counts.dup_merged"
+   },
+   "denominator": {
+    "value": 2278,
+    "field": "s14.counts.overlap"
+   },
+   "ratio": "1.7015×",
+   "recomputable": true,
+   "citation_note": "⚠️ 这是记录/键两个层级相除，只用于说明聚合倍数，不是任何「率」"
+  },
+  {
+   "id": "test_src_share",
+   "label": "产品源码边（口径 1b）占生产边",
+   "numerator": {
+    "value": 32559,
+    "field": "summary.test_side.src"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "55.8062%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "anonymous_share",
+   "label": "匿名聚合桶占全图",
+   "numerator": {
+    "value": 16117,
+    "field": "edges[<anonymous:collapsed>]"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "27.6246%",
+   "recomputable": true,
+   "citation_note": "⚠️ 必须带「匿名聚合桶」限定；该桶不是具名节点"
+  },
+  {
+   "id": "runtime_participation_share",
+   "label": "sources 含 runtime 的边占全图",
+   "numerator": {
+    "value": 2471,
+    "field": "summary.by_evidence_level.runtime"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "4.2353%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  },
+  {
+   "id": "tsc_evidence_share",
+   "label": "证据等级仍为 tsc 的边占全图",
+   "numerator": {
+    "value": 55872,
+    "field": "summary.by_evidence_level.tsc"
+   },
+   "denominator": {
+    "value": 58343,
+    "field": "summary.edge_count"
+   },
+   "ratio": "95.7647%",
+   "recomputable": true,
+   "citation_note": "带 md5 + commit 可直接引用"
+  }
+ ],
+ "non_recomputable": [
+  {
+   "id": "tsc_resolved_rate",
+   "label": "语义轨解析率（剔 external）",
+   "numerator": {
+    "value": 320922,
+    "field": "data/build_side/calls_recount.json:resolution.resolved_in_repo"
+   },
+   "denominator": {
+    "value": 329881,
+    "field": "calls_recount.json:lines − resolution.external（= 953,663 − 623,782）"
+   },
+   "ratio": "97.2842%",
+   "recomputable": true,
+   "tier": "snapshot_pin",
+   "caveat": "比率与闭包仓内可算；计数已用 md5 锚定的原件重数一次（docs/verification/2026-12-08/recount_calls.txt，三项逐项相同），原件 705.1 MB 不随仓，读者止于快照 md5 + 闭包。另：仓内 s14.S_c_call_site_sum = 1,166,249 是「边字段求和」不是「站点去重数」，不可互代（差 212,586）。"
+  },
+  {
+   "id": "external_share",
+   "label": "外部调用点占比（combined）",
+   "numerator": {
+    "value": 623782,
+    "field": "data/build_side/calls_recount.json:resolution.external"
+   },
+   "denominator": {
+    "value": 953663,
+    "field": "calls_recount.json:lines"
+   },
+   "ratio": "65.4091%",
+   "recomputable": true,
+   "tier": "snapshot_pin",
+   "caveat": "同上；「剔 shadow 版」为 N/A（shadows.jsonl 无站点键），见 docs/caliber.md §3。"
+  },
+  {
+   "id": "d_layer_coverage",
+   "label": "D 层触达率（分母 25,921）",
+   "numerator": {
+    "value": 3120,
+    "field": "data/build_side/d_layer.json:touched"
+   },
+   "denominator": {
+    "value": 25921,
+    "field": "data/build_side/d_layer.json:denominator"
+   },
+   "ratio": "12.0366%",
+   "recomputable": true,
+   "tier": "snapshot_pin_old_generation",
+   "caveat": "⚠️ 建于 63,544 条边的旧代图，与本图锚不同代：只可单独引用，🚫 禁止与本图相算或相除（报告 §13）。"
+  }
+ ]
+}

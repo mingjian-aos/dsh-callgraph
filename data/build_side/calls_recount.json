@@ -1,0 +1,36 @@
+{
+ "calls_md5": "12F4653F3D2D7CCE9C1532A4356CA8DC",
+ "from_cache": false,
+ "lines": 953663,
+ "resolution": {
+  "external": 623782,
+  "resolved_in_repo": 320922,
+  "unresolved": 8959
+ },
+ "unresolved_matrix": {
+  "dynamic_key|src|js": 1,
+  "dynamic_key|src|mjs": 2,
+  "dynamic_key|src|ts": 72,
+  "dynamic_key|src|tsx": 1,
+  "dynamic_key|test|ts": 452,
+  "dynamic_key|test|tsx": 23,
+  "import_specifier_no_decl|src|mjs": 1,
+  "import_specifier_no_decl|test|mjs": 12,
+  "import_specifier_no_decl|test|ts": 42,
+  "no_declaration|src|js": 180,
+  "no_declaration|src|mjs": 753,
+  "no_declaration|src|ts": 1573,
+  "no_declaration|src|tsx": 4,
+  "no_declaration|test|js": 130,
+  "no_declaration|test|mjs": 1011,
+  "no_declaration|test|ts": 4600,
+  "no_declaration|test|tsx": 101,
+  "require_inline_no_decl|src|ts": 1
+ },
+ "unresolved_reason": {
+  "dynamic_key": 551,
+  "import_specifier_no_decl": 55,
+  "no_declaration": 8352,
+  "require_inline_no_decl": 1
+ }
+}

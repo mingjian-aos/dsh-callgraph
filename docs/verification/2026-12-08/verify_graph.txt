@@ -1,0 +1,29 @@
+[anchor] zip md5 A9F8078DCECAE8521958D385B8DE0C35（4,340,389 B）— 图成员 md5 见下
+
+ID     组          判据                                               实得           期望           结果
+--------------------------------------------------------------------------------------------------------
+V02    SCALE      边总数（逐边复算）                                        58343        58343        PASS
+V03    SPLIT      static 边数                                        58031        58031        PASS
+V04    SPLIT      runtime 边数                                       193          193          PASS
+V05    SPLIT      static-reg 边数                                    119          119          PASS
+V06    SPLIT      三源相加 ＝ 总边                                        58343        58343        PASS
+V07    FUSION     static_edges + edges_added ＝ 总边                  58343        58343        PASS
+V08    FUSION     static_only + overlap ＝ static_edges             58150        58150        PASS
+V09    FUSION     sources 含 runtime 的边 ＝ overlap + runtime_only    2471         2471         PASS
+V10    FUSION     sources≥2 的边数 ＝ overlap                          2278         2278         PASS
+V11    SELFLOOP   图内自环边数 ＝ kept                                    132          132          PASS
+V12    SELFLOOP   edges_before ＝ kept + dropped                    150          150          PASS
+V13    SELFLOOP   dropped ＝ collapse + jsx                         18           18           PASS
+V14    SELFLOOP   dropped_keys 条数 ＝ dropped                        18           18           PASS
+V15    INV        caller_sym 不在 caller 键集（悬空）                      0            0            PASS
+V16    INV        边键 vs 边内 caller/callee_sym 不一致                   0            0            PASS
+V17    INV        证据字段齐全（caller/callee 的 file+line）                58343        58343        PASS
+V18    INV        source ∈ sources 违规数                             0            0            PASS
+V19    SITE       Σcall_site_count ＝ s14.S_c                       1166249      1166249      PASS
+V20    SIDE       test_side src+test ＝ 总边                          58343        58343        PASS
+V21    SIDE       test_side=src 边数（口径 1b）                          32559        32559        PASS
+V22    REG        static-reg 边数 ＝ reg_graft.applied                119          119          PASS
+--------------------------------------------------------------------------------------------------------
+汇总：总 21 / PASS 21 / FAIL 0
+
+图自洽。逐边复算 = 声明值，合流五式闭合，自环两档闭合，不变式 0 违规。

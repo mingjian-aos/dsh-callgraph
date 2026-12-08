@@ -1,0 +1,16 @@
+# 文本类：入库统一 LF（Windows 检出后仍是 LF，保证 md5 可复现）
+*.json   text eol=lf
+*.md     text eol=lf
+*.py     text eol=lf
+*.cff    text eol=lf
+*.txt    text eol=lf
+*.yml    text eol=lf
+*.html   text eol=lf
+
+# 图与边表：二进制语义，不做行尾归一
+*.zip    binary
+*.csv    -text
+edges_ts.json  -text
+
+# 配图：二进制
+*.png    -text

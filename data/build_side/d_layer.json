@@ -1,0 +1,44 @@
+{
+  "snapshot_of": "a1_d1.json",
+  "source_md5": "B193035385D21B5261A1CF8B42A93571",
+  "source_bytes": 11584,
+  "generation": {
+    "graph_edges": 63544,
+    "anchor": null,
+    "note": "建于 63,544 条边的旧代图，与本仓图锚 D81BA643（58,343 边）不同代；只可单独引用，禁止与本图相算或相除。"
+  },
+  "definition": {
+    "denominator": "static 图节点 ∩ src（分账规则：TEST_RE 目录段 / .test. .spec. .e2e. 文件名）",
+    "touched": "runtime_records 逐条同公式重算 caller/callee sym ∩ 分母",
+    "gap_priority": "UNEXECUTED > UNINSTRUMENTED > UNREACHABLE",
+    "no_mixing": "函数级与边级 2,587/63,544 不可相除/互证"
+  },
+  "denominator": 25921,
+  "touched": 3120,
+  "coverage": 0.120365726630917,
+  "graph_nodes_all": 38200,
+  "graph_nodes_test": 12279,
+  "nt": 22801,
+  "target_set": 14464,
+  "touched_all_nonfiltered": 3344,
+  "touched_in_reach_tests": 1024,
+  "gap_class": {
+    "GAP_UNEXECUTED": 4867,
+    "GAP_UNINSTRUMENTED": 9597,
+    "GAP_UNREACHABLE": 8337
+  },
+  "checks": {
+    "gap_sum_check": true,
+    "target_set_check": true,
+    "touch_in_reach_check": true
+  },
+  "sanitized": {
+    "dropped": [
+      "entries[].paths",
+      "entries[].exists",
+      "entries[].seed_nodes",
+      "samples"
+    ],
+    "why": "原文件含构建机绝对路径与样本节点清单，不随仓分发；本快照只保留可对外引用聚合计数。"
+  }
+}

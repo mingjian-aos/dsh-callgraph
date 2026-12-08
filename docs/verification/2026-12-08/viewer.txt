@@ -1,0 +1,118 @@
+# 证据 · 2026-12-08 · 查看器与符号表（viewer / symbols）
+
+本记录对应本次新增的两个交付物：`data/symbols.json`（sym → 符号名）与
+`viewer/`（证据查看器：壳子 + 切片数据 + 生成的单文件 HTML）。
+
+全部命令都在仓库根目录执行；下文数字均为本机实跑结果。
+
+---
+
+## 一、符号表 data/symbols.json
+
+### 1.1 为什么需要它
+
+发布包（`edges_ts.json` / `summary.json` / CSV）只带 16 位 sym 号，没有函数名：
+
+```
+{"callee_file":"vendor/cordis/src/fiber.ts","callee_line":357,
+ "callee_sym":"283170cd46cfa035", "caller_file":"vendor/cordis/src/registry.ts", ...}
+```
+
+读者看 CSV 只有一串 hex，对不上人；查看器的节点标签也拿不到名字。名字只在 build 侧的
+site 记录里，因此回填成一张独立表，随仓发布。
+
+### 1.2 输入与绑定
+
+| 项 | 值 |
+|---|---|
+| 输入 | `calls.jsonl`（build-side，不入仓） |
+| 字节 | 739,344,540 B |
+| md5 | `12F4653F3D2D7CCE9C1532A4356CA8DC` |
+| 行数 | 953,663（与 `data/build_side/calls_recount.json` 的 `lines` 逐项相同） |
+| 图锚 | `D81BA643E78D2C27873813ED3E893DA1` |
+
+### 1.3 覆盖
+
+| 项 | 值 |
+|---|---|
+| 图上节点 | 34,911（含匿名桶 1 个） |
+| 可命名候选 | 34,910 |
+| 回填成功 | 34,785（99.64%） |
+| 未命名 | 125（插桩合成节点，site 记录里没有名字） |
+| 同名冲突 | 0（同一个 sym 在 953,663 条记录里只出现一个名字） |
+
+### 1.4 复现
+
+```
+python scripts/build_symbols.py \
+  --calls <calls.jsonl> \
+  --zip release/dsh-ts-callgraph-d81ba643.zip \
+  --out data/symbols.json
+```
+
+输出无时间戳、键名排序，重跑逐字节一致；本记录对应
+`5C466A39DC9DA304EC17D9BB82F8D918` / 1,431,946 B。
+
+---
+
+## 二、查看器 viewer/
+
+### 2.1 三件套
+
+| 文件 | 字节 | md5 |
+|---|---|---|
+| `viewer/viewer-template.html`（壳子） | 65,400 | `422D51C305C7171BD5B2DCAAB32E3F5D` |
+| `viewer/dsh-views.json`（切片数据） | 347,706 | `89AA86155663924FFF100E25A3CA018C` |
+| `viewer/dsh-viewer.html`（生成物，双击即开） | 328,400 | `33196D097CF89A04232A763654A9575E` |
+
+壳子取自同作者的 `acd-callgraph` 仓库 `viewer/`（MIT，同一授权），
+**代码逻辑、交互、布局未改**，只替换品牌串、层名、归因分类文案与本地存储键；
+数据契约（`RAW.meta` / `RAW.views`）与 ACD 完全一致，因此换数据即可复用。
+
+### 2.2 四张切片（depth=1，每张 ≤160 节点）
+
+| 切片 | 焦点 | 节点 | 边 |
+|---|---|---|---|
+| ① hot | `main@repo-src#apps/desktop/src/main.ts`（出边 173 条） | 160 | 169 |
+| ② bucket | 匿名聚合桶（16,117 条边折在一个桶里） | 160 | 172 |
+| ③ indeg | `effect@repo-src#vendor/cordis/src/fiber.ts`（src 侧入边 288 条） | 160 | 177 |
+| ④ dual | `assertReleasedPayloadSemantics@…/payload-validation.ts`（双证边最密） | 41 | 125 |
+
+合计 521 节点 / 641 边，占全图 1.49% / 1.10%——查看器页脚与右栏都明示"非全图"。
+切片是"看得懂的局部"，全量查询仍走 `scripts/query.py`。
+
+### 2.3 复现与自洽
+
+```
+python scripts/export_views.py     # 重导切片 + 重新生成 html
+python scripts/smoke_test.py       # S8 校验：meta 锚、stats、边端点、id 约定、html↔json 一致
+```
+
+### 2.4 渲染实测
+
+在本机用 Chrome 无头模式对 `viewer/dsh-viewer.html` 直接截图（`file://` 打开，无本地服务）：
+
+```
+chrome --headless=new --virtual-time-budget=4000 --window-size=1680,1050 \
+       --screenshot=viewer_shot2.png file:///<仓库绝对路径>/viewer/dsh-viewer.html
+```
+
+截图显示：4 张切片列在左栏（标题、焦点、节点/边数、单证/双证拆分），
+图层图例为 `tsc 139 / 运行时 0 / 注册表 0 / 双证 30`，右栏为本视图合流账
+（单证独占 139 / 双证 30 / 节点 160），页脚为
+`图锚 D81BA643E78D2C27873813ED3E893DA1 · commit 2474deb60fbb · configure tsc 6.0.3 · 8 入口插桩实测`。
+节点标签是真实函数名（`main`、`DesktopProjectManager`、`publishChannel` 等），
+不是 hex 号——名字来自 1.3 那张表。
+
+截图本身不入仓（1280×800 以上体积大且不可复算）；本记录只保存其结论与复现命令。
+
+---
+
+## 三、与既有证据的关系
+
+- `data/build_side/calls_recount.json` 的 `lines = 953,663` 与本记录 1.2 的同名数字一致，
+  说明符号表用的正是重数过的那一份 `calls.jsonl`（md5 逐位相同）。
+- 切片只用 `edges_ts.json`（随包发布，图锚可校验）与 `data/symbols.json` 两份入仓数据，
+  不依赖任何 build-side 中间件，读者可自行重导出。
+
+
