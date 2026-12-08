@@ -17,7 +17,7 @@
 
 **转述前必读**：`5,495` / `5,547` / `5,497` 是三个不同的量，**不可相减**；站点尺与边尺无换算系数；本图与 acd-callgraph 不可相除。详见 [`docs/caliber.md`](docs/caliber.md) §0.1。
 
-> **明鉴AOS** · Agent 操作系统 · 工具总线 / 权限 / 任务 / 长期记忆 / 个人网关
+> **明鉴AOS** · Agent 操作系统 · 工具总线 / 权限 / 任务 / 长期记忆 / 个人网关 · [主页](https://github.com/mingjian-aos)（本页是其中一块：M3 调用图引擎的 TS 落地）
 
 > **EN** — A function-level call graph for a real TypeScript monorepo (DeepSeek Harness),
 > **58,343 edges / 14,879 callers**, built on the TypeScript compiler's own type checker

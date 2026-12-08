@@ -15,7 +15,7 @@
 
 **Read before restating**: `5,495` / `5,547` / `5,497` are three different quantities and **must not be subtracted**; the site ruler and the edge ruler have no conversion factor; this graph and acd-callgraph are not divisible. Details: [`docs/caliber.md`](docs/caliber.md) §0.1.
 
-> **Mingjian AOS** · Agent Operating System · tool bus / permissions / tasks / long-term memory / personal gateway
+> **Mingjian AOS** · Agent Operating System · tool bus / permissions / tasks / long-term memory / personal gateway · [profile](https://github.com/mingjian-aos) (this page is one piece: the TypeScript landing of the M3 call-graph engine)
 
 > **中文版**：[`README.md`](README.md)（本页是它的英文对照，数字与链接一致；如两版表述有出入，以中文版为准）
 
