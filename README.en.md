@@ -255,6 +255,8 @@ Invoke-WebRequest "https://github.com/mingjian-aos/dsh-callgraph/releases/latest
 
 This repo is one public empirical run of the **call-graph engine** in the TypeScript domain. C/C++ is a separate line (see [acd-callgraph](https://github.com/mingjian-aos/acd-callgraph)); both lines share one set of caliber discipline, **but their numbers are not mutually computable**.
 
+The same upstream DSH (0.2.2-rc.1) also underpins the multi-role agent cluster suite [jqxz](https://github.com/mingjian-aos/jqxz) (central dispatch + resident roles, Windows, MIT); this call graph can serve as a reference for understanding DSH internals and plugin mechanics.
+
 **What we can prove covers exactly this one graph** — 58,343 edges, 23 criteria, the gap ledger fully open; other projects are not un-buildable, they simply were not built for you in this repo, so the numbers bind to this one graph md5 and do not extrapolate.
 
 For citation use [`CITATION.cff`](CITATION.cff) (authors, release anchor and build-side original anchor); version and repackaging records live in [`CHANGELOG.md`](CHANGELOG.md).
