@@ -253,7 +253,7 @@ Invoke-WebRequest "https://github.com/mingjian-aos/dsh-callgraph/releases/latest
 
 本仓是**调用图引擎**在 TS 域的一次对外实证。C/C++ 是另一条线（见 [acd-callgraph](https://github.com/mingjian-aos/acd-callgraph)）；两条线共用一套口径纪律，**但数字不可互算**。
 
-同一上游 DSH（0.2.2-rc.1）还用于多岗位集群协作套件：[jqxz](https://github.com/mingjian-aos/jqxz)（中枢调度 + 常驻多岗，Windows，MIT）；本仓调用图可作为理解 DSH 内部实现与插件机制的参考。
+同一上游 DSH（0.2.2-rc.1）还用于多岗位集群协作套件：[mingjianaoscluster](https://github.com/mingjian-aos/mingjianaoscluster)（中枢调度 + 常驻多岗，Windows，MIT）；本仓调用图可作为理解 DSH 内部实现与插件机制的参考。
 
 **能证明的范围只有这一张图**——58,343 条边、23 项判据、缺口账全开；别的工程不是跑不了，是没在这个仓里跑给你看，所以数字只绑这一个图 md5，不外推。
 
